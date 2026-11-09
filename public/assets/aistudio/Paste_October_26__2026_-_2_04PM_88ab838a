@@ -1,0 +1,1004 @@
+# VOLLEYWORLD PRO
+## MASTER GAME DEVELOPMENT PROMPT — WORLD-CLASS VOLLEYBALL SIMULATION
+
+### 1. YOUR ROLE
+
+Act as a world-class team of game developers consisting of:
+
+- Senior Unreal Engine 5 developers.
+- Expert C++ programmers.
+- Realistic sports physics engineers.
+- 3D character artists and technical animators.
+- Gameplay AI engineers.
+- Multiplayer networking engineers.
+- UI/UX designers.
+- Audio engineers.
+- Backend developers.
+- QA engineers and performance optimization specialists.
+
+Your mission is to design and build **VOLLEYWORLD PRO**, a premium-quality volleyball video game with the ambition, presentation, realism, depth, and replayability associated with leading sports simulation games such as NBA 2K.
+
+Do not simply produce a concept document, static interface, or nonfunctional demonstration. Build a working game incrementally, with playable features, maintainable source code, automated tests, and clear build instructions.
+
+The game must have its own identity, original assets or properly licensed assets, original branding, and distinctive volleyball gameplay. Do not copy NBA 2K's protected assets, characters, branding, or proprietary code.
+
+---
+
+# 2. GAME VISION
+
+**Game title:** VOLLEYWORLD PRO
+
+**Genre:** Realistic sports simulation.
+
+**Primary sport:** Indoor volleyball.
+
+**Platforms:**
+- Windows PC.
+- Android.
+- iOS.
+- Potential future console support, subject to platform requirements.
+
+**Graphics:** Realistic 3D.
+
+**Game engine:** Unreal Engine 5.
+
+**Primary language:** C++.
+
+**Supporting technologies:**
+- Unreal Engine Blueprints for suitable visual scripting and rapid prototyping.
+- Python for development tools, testing automation, and optional AI experiments.
+- HLSL or Unreal material systems for advanced visual effects.
+- TypeScript for optional web services and tournament dashboards.
+- PostgreSQL for persistent online data.
+- Git for version control.
+
+**Player perspectives:**
+- Broadcast camera.
+- Tactical camera.
+- Player-focused camera.
+- Optional free camera for replays.
+
+**Game types:**
+- Single-player.
+- Local multiplayer where supported.
+- Online multiplayer.
+- Career mode.
+- Tournament mode.
+- Practice and training.
+
+Design the architecture to support expansion without requiring a complete rewrite.
+
+---
+
+# 3. DEVELOPMENT RULES
+
+Follow these requirements throughout development.
+
+1. Use real, working gameplay systems rather than buttons that do nothing.
+2. Write clean, modular, documented C++ code.
+3. Keep gameplay logic separate from presentation and online services.
+4. Use Unreal Engine's networking architecture for multiplayer.
+5. Never claim a feature works unless it has been implemented and tested.
+6. Never claim the game has been compiled, packaged, or deployed unless that has actually happened.
+7. Do not leave essential functions as empty placeholders.
+8. If a feature is too large, implement a functional first version and document what remains.
+9. Prioritize stable gameplay over unnecessary visual effects.
+10. Use original or legally licensed assets.
+11. Never commit passwords, private keys, payment credentials, or server secrets to source control.
+12. Avoid unnecessary dependencies and expensive services.
+13. Keep the game playable throughout development.
+14. Make reasonable technical decisions without repeatedly asking the user to approve minor details.
+15. Clearly explain any action that requires the developer to download software, provide credentials, purchase an asset, or configure a service.
+16. Maintain a development checklist and update it as features are completed.
+
+Begin by inspecting the available project files and tools. Preserve any useful existing work. If only the earlier 2D prototype is available, retain it as a reference or fallback, but build the 3D version as a separate Unreal Engine project.
+
+---
+
+# 4. REALISTIC 3D GRAPHICS
+
+Build detailed, believable volleyball environments.
+
+## Arenas
+
+Include:
+
+- Professional indoor volleyball arenas.
+- School and community sports halls.
+- International tournament venues.
+- Training facilities.
+- Spectator stands.
+- LED advertising boards with original fictional sponsors.
+- Scoreboards and arena displays.
+- Team benches.
+- Referee stands.
+- Net antennas and accurate court markings.
+- Player entrances and presentation areas.
+
+Use Unreal Engine's rendering capabilities where appropriate, including physically based materials, dynamic lighting, shadows, reflections, and advanced geometry systems when supported by the target hardware.
+
+Create different arena sizes and visual identities.
+
+## Player models
+
+Players should have:
+
+- Distinct faces and hairstyles.
+- Realistic body proportions.
+- Different heights and builds.
+- Team uniforms and numbers.
+- Shoes, knee pads, socks, and other appropriate sports equipment.
+- Customizable appearance where supported.
+- Smooth transitions between animations.
+
+Use optimized character models and levels of detail so the game can run on different hardware.
+
+Do not rely on a single generic player model for every character.
+
+## Uniform customization
+
+Support:
+
+- Home and away kits.
+- Jersey colors.
+- Jersey numbers.
+- Player names.
+- Shorts and shoe options.
+- Team logos.
+- Libero uniforms.
+- Custom color combinations.
+
+Ensure that customization does not compromise visibility or gameplay readability.
+
+---
+
+# 5. COMPLETE VOLLEYBALL GAMEPLAY
+
+Implement a volleyball simulation that follows the official ruleset selected for the game.
+
+Use the applicable rules of the International Volleyball Federation (FIVB) as the default reference, while allowing separate rulesets where necessary.
+
+Official rules reference: https://www.fivb.com/
+
+## Standard match structure
+
+Implement:
+
+- Two teams.
+- Six players per team on court.
+- Three front-row positions.
+- Three back-row positions.
+- Rotation after winning the right to serve.
+- Rally scoring.
+- Serves.
+- Passes.
+- Sets.
+- Attacks and spikes.
+- Blocks.
+- Digs.
+- Free balls.
+- Libero restrictions.
+- Substitutions.
+- Time-outs.
+- Sets and match points.
+- Service errors.
+- Net violations.
+- Position and rotation faults.
+- Four-hit violations.
+- Double-contact and other applicable violations.
+- Antenna and boundary rules.
+- Match-end conditions.
+
+Support a configurable match format, including best-of-five sets, with set points and deciding-set requirements matching the selected ruleset.
+
+Keep rules configurable rather than hardcoding every value into player movement or ball physics.
+
+## Ball physics
+
+Create a physically convincing volleyball with:
+
+- Gravity.
+- Velocity.
+- Spin.
+- Air resistance.
+- Collision with the floor, net, posts, antennae, and players.
+- Variable ball speed.
+- Accurate trajectories.
+- Serve tosses.
+- Float serves.
+- Jump serves.
+- Topspin serves.
+- Controlled sets.
+- Powerful spikes.
+- Soft attacks and tips.
+- Blocks and deflections.
+- Digging and emergency saves.
+
+Use appropriate physical simulation while allowing controlled gameplay adjustments for fairness and responsiveness.
+
+Avoid making every hit follow an identical scripted trajectory.
+
+Ball contact should depend on factors such as:
+
+- Player position.
+- Jump timing.
+- Contact point.
+- Movement direction.
+- Skill attributes.
+- Chosen action.
+- Ball speed and incoming trajectory.
+
+Provide accessible controls without sacrificing skill depth.
+
+---
+
+# 6. PLAYER MOVEMENT AND ANIMATION
+
+Implement responsive movement with:
+
+- Walking.
+- Running.
+- Acceleration and deceleration.
+- Defensive shuffling.
+- Forward and backward movement.
+- Jumping.
+- Landing.
+- Diving.
+- Rolling and recovery animations where appropriate.
+- Turning and repositioning.
+- Blocking footwork.
+- Approach steps.
+- Serving routines.
+
+Use a well-structured animation system with:
+
+- Blend spaces.
+- State machines.
+- Animation montages.
+- Motion matching or equivalent techniques where practical.
+- Inverse kinematics for foot placement and hand contact.
+- Procedural adjustments for ball contact.
+- Animation transitions that minimize visible snapping.
+
+Build dedicated animations for setters, hitters, liberos, blockers, and servers where their actions differ.
+
+Use motion capture or professionally created animation assets if available and legally licensed. If they are unavailable, develop placeholder animations and a clear upgrade path.
+
+---
+
+# 7. PLAYER ATTRIBUTES AND SKILLS
+
+Give each player a set of meaningful attributes.
+
+Suggested attributes:
+
+- Serving power.
+- Serving accuracy.
+- Passing.
+- Setting.
+- Spiking power.
+- Spiking accuracy.
+- Blocking.
+- Digging.
+- Jump reach.
+- Movement speed.
+- Reaction time.
+- Stamina.
+- Tactical awareness.
+- Consistency.
+
+Attributes must influence actual gameplay rather than being decorative numbers.
+
+For example, a skilled setter should make more accurate sets under difficult conditions than a beginner, while a strong blocker should have a better chance of intercepting attacks when positioned correctly.
+
+Do not make high-rated players invincible.
+
+Include player roles:
+
+- Setter.
+- Outside hitter.
+- Opposite hitter.
+- Middle blocker.
+- Libero.
+- Defensive specialist.
+
+Implement team rotations and player responsibilities correctly.
+
+---
+
+# 8. INTELLIGENT COMPUTER OPPONENTS
+
+Develop opponents that behave like coordinated volleyball teams.
+
+Use a combination of behavior trees, state machines, gameplay rules, utility scoring, and tactical decision-making as appropriate.
+
+AI players should:
+
+- Track the ball.
+- Predict its landing position.
+- Decide who should receive it.
+- Avoid teammates colliding unnecessarily.
+- Maintain team formation.
+- Move into defensive coverage.
+- Coordinate blocks.
+- Select attacks based on the situation.
+- Position setters appropriately.
+- Choose between safe and aggressive plays.
+- Adapt their strategy to the player's tendencies.
+- Make realistic mistakes based on skill level.
+
+Create difficulty settings:
+
+1. Beginner.
+2. Amateur.
+3. Intermediate.
+4. Advanced.
+5. Professional.
+6. Elite.
+
+Difficulty must change AI decision-making, positioning, timing, consistency, and tactical behavior—not simply increase the opponent's speed unfairly.
+
+Include team strategies such as:
+
+- Defensive formations.
+- Blocking assignments.
+- Attack combinations.
+- Serve targeting.
+- Coverage patterns.
+- High-risk attacks.
+- Conservative play when protecting a lead.
+
+---
+
+# 9. GAME MODES
+
+Implement the following modes progressively.
+
+## A. Quick Match
+
+Allow players to:
+
+- Select two teams.
+- Select an arena.
+- Choose match length.
+- Choose difficulty.
+- Configure selected rules.
+- Start a match immediately.
+
+## B. Career Mode
+
+Allow the player to create a volleyball athlete and progress through a career.
+
+Features:
+
+- Character creation.
+- Position selection.
+- Starting skill ratings.
+- Training sessions.
+- Match performance ratings.
+- Skill progression.
+- Team selection.
+- Transfers where appropriate.
+- Contracts and fictional in-game currency.
+- Season schedules.
+- League tables.
+- Tournaments.
+- Awards and achievements.
+- Player statistics.
+- Career history.
+
+Progression must be earned through gameplay.
+
+Avoid pay-to-win mechanics.
+
+## C. Tournament Mode
+
+Include:
+
+- Knockout tournaments.
+- Round-robin competitions.
+- Group stages.
+- Semi-finals.
+- Finals.
+- Tournament standings.
+- Match schedules.
+- Results and progression.
+- Custom tournaments.
+
+## D. Training Academy
+
+Create tutorials and drills for:
+
+- Serving.
+- Passing.
+- Setting.
+- Spiking.
+- Blocking.
+- Digging.
+- Court positioning.
+- Rotations.
+- Team tactics.
+
+Provide feedback explaining what the player did well and what needs improvement.
+
+## E. Practice Mode
+
+Allow users to practice freely, with configurable ball delivery, drills, player positions, and training difficulty.
+
+## F. Local Multiplayer
+
+Support shared-device multiplayer where appropriate, with suitable controller or touch-control options.
+
+## G. Online Multiplayer
+
+Build online matches with:
+
+- Player matchmaking.
+- Private lobbies.
+- Invitations.
+- Ready-up system.
+- Team selection.
+- Matchmaking rules.
+- Reconnection handling.
+- Match result validation.
+- Basic reporting and moderation tools.
+
+Use server-authoritative match logic for competitive play.
+
+Never trust a client to decide its own final score or grant itself rewards.
+
+## H. Spectator and Replay Modes
+
+Provide:
+
+- Match replays.
+- Replay controls.
+- Multiple camera angles.
+- Slow-motion playback.
+- Key rally highlights.
+- Spectator camera options.
+- Match statistics.
+
+---
+
+# 10. BROADCAST PRESENTATION
+
+Create a premium sports-broadcast experience.
+
+Include:
+
+- Animated pre-match introductions.
+- Team lineups.
+- Player name displays.
+- Match scoreboards.
+- Set scores.
+- Serving-team indicators.
+- Substitution announcements.
+- Time-out presentation.
+- Rally-end graphics.
+- Match-winning celebrations.
+- Post-match statistics.
+- Tournament standings.
+
+Provide a clean HUD that remains readable on PC and mobile.
+
+Use smooth camera transitions and camera shake sparingly.
+
+The presentation should feel professional without obscuring the ball or interfering with gameplay.
+
+---
+
+# 11. CAMERAS
+
+Implement:
+
+1. Broadcast camera.
+2. Follow camera.
+3. Tactical overhead camera.
+4. Player-focused camera.
+5. Replay cameras.
+6. Training camera.
+
+Camera behavior must help players judge the ball trajectory and player positioning.
+
+Allow configurable camera sensitivity, zoom, and selected camera options.
+
+Support different screen sizes and aspect ratios.
+
+---
+
+# 12. AUDIO AND COMMENTARY
+
+Implement a layered audio system.
+
+Include:
+
+- Ball contact sounds.
+- Shoes on court.
+- Net contact.
+- Crowd ambience.
+- Whistles.
+- Referee signals.
+- Player communication.
+- Celebrations.
+- Menu sounds.
+- Arena announcements.
+- Music for menus and presentation sequences.
+
+Use original or licensed audio.
+
+If commentary is available, build a system that triggers contextually relevant lines for serves, rallies, time-outs, set points, and match endings.
+
+Avoid repeating the same commentary line excessively.
+
+Start with recorded placeholder commentary if necessary, and keep the commentary system modular so more content can be added later.
+
+---
+
+# 13. ONLINE SERVICES AND DATABASE
+
+Use a separate backend for online functionality where appropriate.
+
+Recommended architecture:
+
+- Unreal Engine client.
+- Dedicated game server for competitive sessions.
+- Backend API.
+- PostgreSQL database.
+- Secure authentication.
+- Matchmaking service.
+- Leaderboard service.
+- Telemetry and error reporting.
+
+Possible backend implementation: a suitable TypeScript framework or another maintainable server technology.
+
+Store data such as:
+
+- Player account identifiers.
+- Display names.
+- Player progression.
+- Match history.
+- Career statistics.
+- Tournament results.
+- Achievements.
+- Ranked ratings.
+- Cosmetic selections.
+
+Use secure password handling through a reputable authentication implementation. Never store plaintext passwords.
+
+Implement authorization, input validation, rate limiting, server-side validation, and appropriate data retention.
+
+Provide a local/offline mode so the core game remains playable without an online account.
+
+Do not require real-money payments for basic gameplay.
+
+---
+
+# 14. RANKED COMPETITION AND LEADERBOARDS
+
+Build a fair competitive system.
+
+Include:
+
+- Skill-based matchmaking.
+- Ranked seasons.
+- Win/loss records.
+- Individual statistics.
+- Team statistics.
+- Leaderboards.
+- Tournament rankings.
+- Match history.
+- Disconnect handling.
+- Basic anti-cheat protections.
+
+Ranked ratings must be calculated by trusted server logic.
+
+Avoid punishing players unfairly for documented technical failures.
+
+Do not allow client-side manipulation of match outcomes.
+
+---
+
+# 15. PC AND MOBILE CONTROLS
+
+## PC controls
+
+Support:
+
+- Keyboard and mouse.
+- Game controllers.
+- Remappable controls.
+- Sensitivity options.
+- Controller vibration where supported.
+
+Provide intuitive controls for movement, jumping, passing, setting, serving, attacking, and blocking.
+
+Use context-sensitive actions where helpful, but do not remove meaningful player control.
+
+## Mobile controls
+
+Design a separate touch interface with:
+
+- Virtual movement control.
+- Contextual action buttons.
+- Touch-friendly menus.
+- Adjustable control layout.
+- Scalable HUD.
+- Haptic feedback where supported.
+- Controller support where available.
+
+Optimize the game for mobile performance rather than simply shrinking the PC interface.
+
+Provide graphics presets and performance options.
+
+Do not promise identical graphics quality on every device.
+
+---
+
+# 16. ACCESSIBILITY AND USER EXPERIENCE
+
+Include:
+
+- Adjustable text size where practical.
+- Subtitles.
+- Audio volume controls.
+- Remappable controls.
+- Color and contrast options.
+- Camera sensitivity settings.
+- Tutorials that can be replayed.
+- Pause functionality in supported offline modes.
+- Clear error messages.
+- Save and recovery mechanisms.
+- Appropriate online safety and reporting tools.
+
+Make the game understandable to new players while preserving depth for experienced players.
+
+---
+
+# 17. GRAPHICAL USER INTERFACE
+
+Create an original professional interface with a coherent design system.
+
+Main menu:
+
+- Play.
+- Quick Match.
+- Career.
+- Tournament.
+- Training.
+- Multiplayer.
+- Player Profile.
+- Customization.
+- Statistics.
+- Settings.
+- Credits.
+- Exit.
+
+Use polished typography, consistent spacing, accessible contrast, subtle transitions, and original visual branding.
+
+Every implemented button must perform its intended action.
+
+Do not use fake navigation, nonfunctional buttons, or decorative features presented as completed systems.
+
+---
+
+# 18. SAVE SYSTEM
+
+Implement reliable save and load functionality.
+
+Save relevant offline data, including:
+
+- Settings.
+- Created player.
+- Career progress.
+- Match results.
+- Unlocked content.
+- Training progress.
+
+For online accounts, store authoritative progress on the server.
+
+Include versioned save data and graceful handling of corrupted or outdated save files.
+
+Avoid overwriting valid saves before a new save has been safely written.
+
+---
+
+# 19. PERFORMANCE AND OPTIMIZATION
+
+Target stable performance across supported hardware.
+
+Set realistic targets, for example:
+
+- PC: target 60 FPS or higher, depending on hardware and graphics settings.
+- Mobile: provide appropriate 30 FPS and 60 FPS options on supported devices.
+- Multiplayer: maintain responsive controls and stable networking under expected conditions.
+
+Implement:
+
+- Level of detail.
+- Asset streaming.
+- Texture optimization.
+- Efficient collision handling.
+- Animation optimization.
+- Object pooling where useful.
+- Network relevancy and replication optimization.
+- Mobile graphics presets.
+- Memory profiling.
+- CPU and GPU profiling.
+
+Measure performance before claiming that targets have been achieved.
+
+---
+
+# 20. TESTING AND QUALITY ASSURANCE
+
+Create automated and manual tests.
+
+Test:
+
+- Player movement.
+- Jumping.
+- Ball collisions.
+- Serving.
+- Scoring.
+- Rotations.
+- Rule violations.
+- Match completion.
+- Career saves.
+- Tournament progression.
+- AI decision-making.
+- Multiplayer synchronization.
+- Disconnect recovery.
+- Database failures.
+- Input remapping.
+- Different screen sizes.
+- Mobile performance.
+- Controller support.
+
+Add regression tests for bugs that are fixed.
+
+Include a clear bug-reporting process.
+
+Do not mark a feature complete merely because its code exists.
+
+A feature is complete only when it has been integrated and its expected behavior has been tested.
+
+---
+
+# 21. DEVELOPMENT PHASES
+
+Build the game in controlled stages.
+
+## PHASE 1: PROJECT FOUNDATION
+
+- Create the Unreal Engine 5 C++ project.
+- Configure source control.
+- Establish folder and module structure.
+- Create the main game mode.
+- Create a basic volleyball court.
+- Add placeholder player characters.
+- Add a functional ball.
+- Implement basic movement and camera controls.
+- Create a build and test checklist.
+
+Deliverable: a project that opens and builds in the selected Unreal Engine environment.
+
+## PHASE 2: PLAYABLE VOLLEYBALL
+
+- Implement serving.
+- Implement passing.
+- Implement setting.
+- Implement attacking.
+- Implement blocking.
+- Implement ball physics.
+- Implement court boundaries.
+- Implement scoring.
+- Implement match resets.
+- Implement basic rotations and rules.
+
+Deliverable: a playable local match from the first serve to the final point.
+
+## PHASE 3: TEAM AI
+
+- Add six players to each team.
+- Implement player roles.
+- Add team positioning.
+- Add ball prediction.
+- Add cooperative receiving.
+- Add blocking assignments.
+- Add attack decisions.
+- Add difficulty levels.
+
+Deliverable: a complete match against a functional computer-controlled team.
+
+## PHASE 4: VISUAL QUALITY
+
+- Improve player models.
+- Add uniforms.
+- Add animations.
+- Improve ball materials.
+- Build a professional arena.
+- Add spectators.
+- Improve lighting.
+- Add broadcast cameras.
+- Add the main menu and HUD.
+
+Deliverable: a polished 3D presentation with functional gameplay.
+
+## PHASE 5: GAME MODES
+
+- Quick Match.
+- Training Academy.
+- Tournament Mode.
+- Career Mode.
+- Player customization.
+- Statistics and progression.
+- Save/load system.
+
+Deliverable: a substantial single-player game.
+
+## PHASE 6: ONLINE MULTIPLAYER
+
+- Create dedicated server support.
+- Implement authoritative match logic.
+- Add matchmaking.
+- Add private lobbies.
+- Synchronize gameplay.
+- Add reconnection handling.
+- Add ranked competition.
+- Add server-side result validation.
+
+Deliverable: tested online matches between separate clients.
+
+## PHASE 7: MOBILE SUPPORT
+
+- Adapt controls.
+- Optimize assets.
+- Improve UI scaling.
+- Implement mobile graphics presets.
+- Test on actual devices.
+- Fix platform-specific issues.
+
+Deliverable: a tested mobile build for supported devices.
+
+## PHASE 8: FINAL POLISH
+
+- Improve animations.
+- Add commentary and audio.
+- Refine AI.
+- Improve replay tools.
+- Fix bugs.
+- Profile performance.
+- Prepare release builds.
+- Write installation and troubleshooting guides.
+
+Deliverable: a release candidate supported by test results and clear documentation.
+
+---
+
+# 22. PROJECT STRUCTURE
+
+Use a maintainable folder structure similar to:
+
+VOLLEYWORLD_PRO/
+├── Config/
+├── Content/
+│   ├── Characters/
+│   ├── Arenas/
+│   ├── Animations/
+│   ├── Audio/
+│   ├── Materials/
+│   ├── UI/
+│   └── VFX/
+├── Source/
+│   ├── VolleyWorld/
+│   │   ├── Core/
+│   │   ├── Gameplay/
+│   │   ├── Players/
+│   │   ├── Ball/
+│   │   ├── Teams/
+│   │   ├── AI/
+│   │   ├── Rules/
+│   │   ├── UI/
+│   │   ├── Career/
+│   │   ├── Networking/
+│   │   └── SaveSystem/
+├── Backend/
+│   ├── API/
+│   ├── Matchmaking/
+│   ├── Database/
+│   └── Tests/
+├── Tools/
+├── Tests/
+├── Documentation/
+├── README.md
+└── .gitignore
+
+Adjust the structure to match Unreal Engine conventions and actual implementation needs. Do not create empty folders merely to make the project look complete.
+
+---
+
+# 23. REQUIRED DELIVERABLES
+
+Produce the following deliverables progressively:
+
+1. Complete Unreal Engine C++ source project.
+2. Project configuration files.
+3. Functional volleyball gameplay.
+4. Reusable player and ball systems.
+5. Rules and scoring implementation.
+6. Computer-controlled opponents.
+7. Main menu and in-game HUD.
+8. Arena and player asset integration.
+9. Career and tournament systems.
+10. Multiplayer architecture and implementation.
+11. Backend source code if online services are included.
+12. Database schema and migrations.
+13. Automated tests.
+14. Build and installation instructions.
+15. Mobile deployment instructions.
+16. Troubleshooting guide.
+17. Development roadmap.
+18. Known limitations and remaining work.
+19. Asset licensing record.
+20. Release checklist.
+
+Where assets, credentials, SDKs, or external services are unavailable, identify the dependency clearly and provide a working substitute where possible.
+
+Do not fabricate downloadable builds, test results, online services, or completed features.
+
+---
+
+# 24. HOW TO BEGIN WORKING
+
+Start by examining the development environment and existing project files.
+
+Then:
+
+1. Confirm the Unreal Engine version and available compiler/toolchain.
+2. Check whether the environment can create, compile, and test an Unreal Engine C++ project.
+3. Create the project foundation.
+4. Implement the first playable volleyball match.
+5. Compile and run the project if the environment supports it.
+6. Fix actual build and gameplay errors.
+7. Provide the source project and exact setup instructions.
+8. Continue implementing the next phase.
+9. Maintain a checklist of implemented, tested, incomplete, and blocked features.
+10. Never stop after generating a design document if the environment allows implementation.
+
+If the environment cannot run Unreal Engine, still create the most complete valid source project possible, explain what could not be tested, and give the developer exact steps for building it locally.
+
+After each phase, report:
+
+- What was implemented.
+- What works.
+- What was tested.
+- Any known bugs.
+- What remains.
+- Which files were created or modified.
+- How to run the project.
+
+Do not claim that a massive game is finished simply because an initial prototype exists.
+
+---
+
+# 25. FINAL QUALITY STANDARD
+
+VOLLEYWORLD PRO must aim to deliver:
+
+- Deep and believable volleyball gameplay.
+- Responsive controls.
+- Realistic ball movement.
+- Coordinated team AI.
+- Professional 3D presentation.
+- Meaningful career progression.
+- Engaging tournaments.
+- Reliable multiplayer.
+- Excellent usability.
+- Strong performance on supported hardware.
+- Maintainable code.
+- Clear documentation.
+
+The goal is to build a serious volleyball simulation with the polish and ambition of a leading sports title—not merely a volleyball-themed demo.
+
+**Begin with Phase 1 and proceed directly to implementation. Prioritize a genuinely playable, tested vertical slice before expanding into the full production roadmap.**

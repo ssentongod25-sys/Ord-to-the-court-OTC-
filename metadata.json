@@ -1,0 +1,6 @@
+{
+  "name": "VOLLEYWORLD PRO",
+  "description": "Realistic 3D 6v6 indoor volleyball sports simulation featuring FIVB rules, aerodynamic ball physics, coordinated team AI, Career Mode, Tournament brackets, Training Academy, Replay Studio, and authoritative WebSocket multiplayer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

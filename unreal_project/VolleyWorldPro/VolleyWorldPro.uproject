@@ -1,0 +1,29 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.4",
+  "Category": "Sports",
+  "Description": "VOLLEYWORLD PRO — Realistic 6v6 Indoor Volleyball Simulation",
+  "Modules": [
+    {
+      "Name": "VolleyWorld",
+      "Type": "Runtime",
+      "LoadingPhase": "Default",
+      "AdditionalDependencies": [
+        "Engine",
+        "AIModule",
+        "EnhancedInput",
+        "NetCore"
+      ]
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "EnhancedInput",
+      "Enabled": true
+    },
+    {
+      "Name": "MotionWarping",
+      "Enabled": true
+    }
+  ]
+}
